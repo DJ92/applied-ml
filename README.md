@@ -52,4 +52,4 @@ pytest tests -q
 ## Related Work
 
 - [Commerce Recommendation Stack](https://github.com/DJ92/ml-system-design/blob/main/designs/02-commerce-recommendation-stack.md): the system design that connects retrieval, ranking, and serving
-- [Technical notes](https://dj92.github.io/interview-notes/)
+- [Technical notes](https://dj92.github.io/tech-notes/)
