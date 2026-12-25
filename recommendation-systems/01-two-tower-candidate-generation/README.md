@@ -1,6 +1,6 @@
 # Two-Tower Candidate Generation
 
-Production-shaped candidate generation project for commerce retrieval with dense+sparse signals, ANN indexing, and candidate-set quality analysis.
+Production-shaped candidate generation project for commerce retrieval with dense+sparse signals, a vector index, and candidate-set quality analysis.
 
 ## What This Shows
 
@@ -63,7 +63,7 @@ interaction table
 
 - Better recall vs tighter candidate sets
 - Richer user and item features vs embedding simplicity
-- ANN speed vs retrieval exactness
+- Approximate search speed vs retrieval exactness (the current index is exact)
 - Head-item quality vs catalog coverage
 
 ## Failure Modes
@@ -78,7 +78,7 @@ interaction table
 - Add hard-negative mining and more realistic sequence-aware user state
 - Add feature freshness guarantees and online index update paths
 - Connect candidate retrieval metrics to downstream ranker deltas more explicitly
-- Benchmark FAISS and ScaNN variants on larger public catalogs
+- Replace the exact FAISS index with approximate search, and benchmark FAISS and ScaNN variants on larger public catalogs
 
 ## Testing
 
