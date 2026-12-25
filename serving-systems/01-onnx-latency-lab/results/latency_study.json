@@ -1,0 +1,1795 @@
+{
+  "date": "2026-12-25",
+  "environment": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logical_cpus": 4,
+    "python": "3.13.18",
+    "torch": "2.16.0+cu132",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.5.5"
+  },
+  "settings": {
+    "repeats": 5,
+    "iterations": 2000,
+    "warmup": 200,
+    "seed": 42
+  },
+  "parity": {
+    "rows": 16384,
+    "max_abs_logit_diff": 9.5367431640625e-07
+  },
+  "summary": [
+    {
+      "threads": 1,
+      "batch": 1,
+      "engine": "onnxruntime",
+      "p50_us": 15.1425,
+      "p50_us_min": 15.0205,
+      "p50_us_max": 15.366,
+      "p99_us": 38.55844
+    },
+    {
+      "threads": 1,
+      "batch": 1,
+      "engine": "pytorch_eager",
+      "p50_us": 75.999,
+      "p50_us_min": 74.582,
+      "p50_us_max": 148.215,
+      "p99_us": 167.88069
+    },
+    {
+      "threads": 1,
+      "batch": 1,
+      "engine": "torch_compile",
+      "p50_us": 55.126000000000005,
+      "p50_us_min": 54.5595,
+      "p50_us_max": 72.1305,
+      "p99_us": 141.87608
+    },
+    {
+      "threads": 1,
+      "batch": 8,
+      "engine": "onnxruntime",
+      "p50_us": 20.681,
+      "p50_us_min": 20.2715,
+      "p50_us_max": 20.916,
+      "p99_us": 45.22615
+    },
+    {
+      "threads": 1,
+      "batch": 8,
+      "engine": "pytorch_eager",
+      "p50_us": 90.289,
+      "p50_us_min": 88.1885,
+      "p50_us_max": 152.78300000000002,
+      "p99_us": 227.26627
+    },
+    {
+      "threads": 1,
+      "batch": 8,
+      "engine": "torch_compile",
+      "p50_us": 70.964,
+      "p50_us_min": 68.663,
+      "p50_us_max": 95.4435,
+      "p99_us": 187.76740999999998
+    },
+    {
+      "threads": 1,
+      "batch": 32,
+      "engine": "onnxruntime",
+      "p50_us": 28.939,
+      "p50_us_min": 28.46,
+      "p50_us_max": 29.061500000000002,
+      "p99_us": 59.48081
+    },
+    {
+      "threads": 1,
+      "batch": 32,
+      "engine": "pytorch_eager",
+      "p50_us": 99.745,
+      "p50_us_min": 98.6705,
+      "p50_us_max": 208.6975,
+      "p99_us": 246.97335999999999
+    },
+    {
+      "threads": 1,
+      "batch": 32,
+      "engine": "torch_compile",
+      "p50_us": 78.554,
+      "p50_us_min": 76.584,
+      "p50_us_max": 83.491,
+      "p99_us": 210.20673
+    },
+    {
+      "threads": 1,
+      "batch": 128,
+      "engine": "onnxruntime",
+      "p50_us": 70.78450000000001,
+      "p50_us_min": 69.8135,
+      "p50_us_max": 72.4115,
+      "p99_us": 122.73688999999997
+    },
+    {
+      "threads": 1,
+      "batch": 128,
+      "engine": "pytorch_eager",
+      "p50_us": 152.5565,
+      "p50_us_min": 141.0165,
+      "p50_us_max": 231.8175,
+      "p99_us": 311.08806
+    },
+    {
+      "threads": 1,
+      "batch": 128,
+      "engine": "torch_compile",
+      "p50_us": 115.8615,
+      "p50_us_min": 114.3305,
+      "p50_us_max": 120.32300000000001,
+      "p99_us": 256.21448000000004
+    },
+    {
+      "threads": 1,
+      "batch": 512,
+      "engine": "onnxruntime",
+      "p50_us": 274.252,
+      "p50_us_min": 265.8465,
+      "p50_us_max": 405.39549999999997,
+      "p99_us": 439.95962000000003
+    },
+    {
+      "threads": 1,
+      "batch": 512,
+      "engine": "pytorch_eager",
+      "p50_us": 393.1875,
+      "p50_us_min": 361.25649999999996,
+      "p50_us_max": 590.26,
+      "p99_us": 664.55843
+    },
+    {
+      "threads": 1,
+      "batch": 512,
+      "engine": "torch_compile",
+      "p50_us": 295.285,
+      "p50_us_min": 256.948,
+      "p50_us_max": 429.072,
+      "p99_us": 500.13737
+    },
+    {
+      "threads": 4,
+      "batch": 1,
+      "engine": "onnxruntime",
+      "p50_us": 15.5945,
+      "p50_us_min": 13.942499999999999,
+      "p50_us_max": 22.3245,
+      "p99_us": 44.31011
+    },
+    {
+      "threads": 4,
+      "batch": 1,
+      "engine": "pytorch_eager",
+      "p50_us": 77.619,
+      "p50_us_min": 75.208,
+      "p50_us_max": 123.23949999999999,
+      "p99_us": 189.11382
+    },
+    {
+      "threads": 4,
+      "batch": 1,
+      "engine": "torch_compile",
+      "p50_us": 54.6405,
+      "p50_us_min": 53.2385,
+      "p50_us_max": 75.1765,
+      "p99_us": 107.25187
+    },
+    {
+      "threads": 4,
+      "batch": 8,
+      "engine": "onnxruntime",
+      "p50_us": 21.081,
+      "p50_us_min": 18.974,
+      "p50_us_max": 32.725,
+      "p99_us": 46.52649999999999
+    },
+    {
+      "threads": 4,
+      "batch": 8,
+      "engine": "pytorch_eager",
+      "p50_us": 93.5885,
+      "p50_us_min": 86.8115,
+      "p50_us_max": 145.906,
+      "p99_us": 228.51190999999994
+    },
+    {
+      "threads": 4,
+      "batch": 8,
+      "engine": "torch_compile",
+      "p50_us": 69.476,
+      "p50_us_min": 68.664,
+      "p50_us_max": 102.082,
+      "p99_us": 133.98179000000002
+    },
+    {
+      "threads": 4,
+      "batch": 32,
+      "engine": "onnxruntime",
+      "p50_us": 44.104,
+      "p50_us_min": 39.797,
+      "p50_us_max": 50.746,
+      "p99_us": 77.17174999999999
+    },
+    {
+      "threads": 4,
+      "batch": 32,
+      "engine": "pytorch_eager",
+      "p50_us": 122.807,
+      "p50_us_min": 107.9345,
+      "p50_us_max": 149.1695,
+      "p99_us": 242.30687999999998
+    },
+    {
+      "threads": 4,
+      "batch": 32,
+      "engine": "torch_compile",
+      "p50_us": 91.043,
+      "p50_us_min": 80.52850000000001,
+      "p50_us_max": 114.6245,
+      "p99_us": 163.6677
+    },
+    {
+      "threads": 4,
+      "batch": 128,
+      "engine": "onnxruntime",
+      "p50_us": 108.137,
+      "p50_us_min": 98.112,
+      "p50_us_max": 124.53550000000001,
+      "p99_us": 152.60179
+    },
+    {
+      "threads": 4,
+      "batch": 128,
+      "engine": "pytorch_eager",
+      "p50_us": 208.378,
+      "p50_us_min": 176.602,
+      "p50_us_max": 225.902,
+      "p99_us": 380.91107999999997
+    },
+    {
+      "threads": 4,
+      "batch": 128,
+      "engine": "torch_compile",
+      "p50_us": 131.3415,
+      "p50_us_min": 123.831,
+      "p50_us_max": 159.08999999999997,
+      "p99_us": 223.27056
+    },
+    {
+      "threads": 4,
+      "batch": 512,
+      "engine": "onnxruntime",
+      "p50_us": 408.767,
+      "p50_us_min": 394.7975,
+      "p50_us_max": 466.9145,
+      "p99_us": 469.06172999999995
+    },
+    {
+      "threads": 4,
+      "batch": 512,
+      "engine": "pytorch_eager",
+      "p50_us": 415.161,
+      "p50_us_min": 345.43899999999996,
+      "p50_us_max": 515.8965000000001,
+      "p99_us": 621.47888
+    },
+    {
+      "threads": 4,
+      "batch": 512,
+      "engine": "torch_compile",
+      "p50_us": 276.975,
+      "p50_us_min": 252.5135,
+      "p50_us_max": 331.8805,
+      "p99_us": 408.71180999999996
+    }
+  ],
+  "runs": [
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 1,
+      "p50_us": 54.5595,
+      "p95_us": 87.5375,
+      "p99_us": 109.41811000000001,
+      "mean_us": 58.56864900000001,
+      "repeat": 3
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 8,
+      "p50_us": 69.8485,
+      "p95_us": 107.739,
+      "p99_us": 126.98952,
+      "mean_us": 74.9113275,
+      "repeat": 3
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 32,
+      "p50_us": 78.554,
+      "p95_us": 140.45569999999995,
+      "p99_us": 199.82462999999998,
+      "mean_us": 91.4348315,
+      "repeat": 3
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 128,
+      "p50_us": 115.257,
+      "p95_us": 194.50294999999997,
+      "p99_us": 250.56303,
+      "mean_us": 129.243456,
+      "repeat": 3
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 512,
+      "p50_us": 264.21000000000004,
+      "p95_us": 357.6725,
+      "p99_us": 404.25872,
+      "mean_us": 277.372127,
+      "repeat": 3
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 1,
+      "p50_us": 15.0205,
+      "p95_us": 22.724349999999998,
+      "p99_us": 42.63834999999999,
+      "mean_us": 16.744301,
+      "repeat": 2
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 8,
+      "p50_us": 20.497,
+      "p95_us": 34.69965,
+      "p99_us": 48.69126,
+      "mean_us": 23.192883000000002,
+      "repeat": 2
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 32,
+      "p50_us": 28.46,
+      "p95_us": 45.74314999999999,
+      "p99_us": 63.15122999999999,
+      "mean_us": 31.622298999999998,
+      "repeat": 2
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 128,
+      "p50_us": 70.868,
+      "p95_us": 104.84089999999999,
+      "p99_us": 129.8998,
+      "mean_us": 76.55113149999998,
+      "repeat": 2
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 512,
+      "p50_us": 265.8465,
+      "p95_us": 337.42965,
+      "p99_us": 381.95176000000004,
+      "mean_us": 278.601468,
+      "repeat": 2
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 1,
+      "p50_us": 54.6405,
+      "p95_us": 86.47129999999999,
+      "p99_us": 106.24602,
+      "mean_us": 58.525363500000005,
+      "repeat": 1
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 8,
+      "p50_us": 69.233,
+      "p95_us": 118.39519999999999,
+      "p99_us": 185.34654999999998,
+      "mean_us": 80.269367,
+      "repeat": 1
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 32,
+      "p50_us": 80.52850000000001,
+      "p95_us": 129.5815,
+      "p99_us": 163.6677,
+      "mean_us": 88.72358100000001,
+      "repeat": 1
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 128,
+      "p50_us": 123.831,
+      "p95_us": 176.01594999999998,
+      "p99_us": 207.74818,
+      "mean_us": 134.91302900000002,
+      "repeat": 1
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 512,
+      "p50_us": 252.5135,
+      "p95_us": 324.9319,
+      "p99_us": 340.80032,
+      "mean_us": 263.7954525,
+      "repeat": 1
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 1,
+      "p50_us": 15.271,
+      "p95_us": 18.918099999999978,
+      "p99_us": 40.21463,
+      "mean_us": 16.254966,
+      "repeat": 4
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 8,
+      "p50_us": 20.681,
+      "p95_us": 29.081449999999997,
+      "p99_us": 45.22615,
+      "mean_us": 22.2600535,
+      "repeat": 4
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 32,
+      "p50_us": 28.602,
+      "p95_us": 39.824749999999995,
+      "p99_us": 55.5591,
+      "mean_us": 30.903140999999998,
+      "repeat": 4
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 128,
+      "p50_us": 72.4115,
+      "p95_us": 107.47255,
+      "p99_us": 131.82215000000002,
+      "mean_us": 78.074841,
+      "repeat": 4
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 512,
+      "p50_us": 274.252,
+      "p95_us": 395.174,
+      "p99_us": 461.35035000000005,
+      "mean_us": 295.544114,
+      "repeat": 4
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 1,
+      "p50_us": 75.1765,
+      "p95_us": 111.1639,
+      "p99_us": 156.67358,
+      "mean_us": 73.47508300000001,
+      "repeat": 3
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 8,
+      "p50_us": 69.476,
+      "p95_us": 108.86089999999999,
+      "p99_us": 131.22273,
+      "mean_us": 75.34753700000002,
+      "repeat": 3
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 32,
+      "p50_us": 91.043,
+      "p95_us": 142.88739999999999,
+      "p99_us": 172.91884,
+      "mean_us": 100.255935,
+      "repeat": 3
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 128,
+      "p50_us": 131.3415,
+      "p95_us": 187.29834999999997,
+      "p99_us": 217.45519,
+      "mean_us": 141.387706,
+      "repeat": 3
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 512,
+      "p50_us": 276.975,
+      "p95_us": 356.2953,
+      "p99_us": 378.30429000000004,
+      "mean_us": 289.98765749999995,
+      "repeat": 3
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 1,
+      "p50_us": 91.43,
+      "p95_us": 169.13665,
+      "p99_us": 219.20036,
+      "mean_us": 102.675615,
+      "repeat": 1
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 8,
+      "p50_us": 103.20400000000001,
+      "p95_us": 178.12265,
+      "p99_us": 227.26627,
+      "mean_us": 115.59916700000002,
+      "repeat": 1
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 32,
+      "p50_us": 147.901,
+      "p95_us": 232.2326,
+      "p99_us": 297.11787,
+      "mean_us": 147.44105050000002,
+      "repeat": 1
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 128,
+      "p50_us": 152.5565,
+      "p95_us": 255.4651,
+      "p99_us": 311.08806,
+      "mean_us": 173.42529950000002,
+      "repeat": 1
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 512,
+      "p50_us": 390.64099999999996,
+      "p95_us": 575.75925,
+      "p99_us": 636.5828700000001,
+      "mean_us": 409.4033815,
+      "repeat": 1
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 1,
+      "p50_us": 22.3245,
+      "p95_us": 46.52515,
+      "p99_us": 67.304,
+      "mean_us": 25.6242575,
+      "repeat": 0
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 8,
+      "p50_us": 32.725,
+      "p95_us": 74.83375,
+      "p99_us": 105.77153,
+      "mean_us": 38.921918,
+      "repeat": 0
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 32,
+      "p50_us": 50.746,
+      "p95_us": 81.5114,
+      "p99_us": 96.33647,
+      "mean_us": 53.3583535,
+      "repeat": 0
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 128,
+      "p50_us": 122.978,
+      "p95_us": 158.7923,
+      "p99_us": 178.22574999999998,
+      "mean_us": 127.60299699999999,
+      "repeat": 0
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 512,
+      "p50_us": 466.9145,
+      "p95_us": 549.7389499999999,
+      "p99_us": 632.15124,
+      "mean_us": 474.300565,
+      "repeat": 0
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 1,
+      "p50_us": 148.215,
+      "p95_us": 265.6984,
+      "p99_us": 347.77571,
+      "mean_us": 168.767747,
+      "repeat": 2
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 8,
+      "p50_us": 152.78300000000002,
+      "p95_us": 311.2047,
+      "p99_us": 419.5064,
+      "mean_us": 175.29099300000001,
+      "repeat": 2
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 32,
+      "p50_us": 208.6975,
+      "p95_us": 364.59625,
+      "p99_us": 436.99586,
+      "mean_us": 229.85125349999998,
+      "repeat": 2
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 128,
+      "p50_us": 231.8175,
+      "p95_us": 382.71769999999987,
+      "p99_us": 519.16509,
+      "mean_us": 257.7440285,
+      "repeat": 2
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 512,
+      "p50_us": 590.26,
+      "p95_us": 781.23505,
+      "p99_us": 891.5361199999999,
+      "mean_us": 601.2418035000001,
+      "repeat": 2
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 1,
+      "p50_us": 13.942499999999999,
+      "p95_us": 15.90915,
+      "p99_us": 34.33316,
+      "mean_us": 14.700284,
+      "repeat": 1
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 8,
+      "p50_us": 18.974,
+      "p95_us": 23.682849999999995,
+      "p99_us": 43.12115,
+      "mean_us": 20.287228,
+      "repeat": 1
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 32,
+      "p50_us": 39.797,
+      "p95_us": 60.24869999999999,
+      "p99_us": 74.1602,
+      "mean_us": 41.62951,
+      "repeat": 1
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 128,
+      "p50_us": 124.53550000000001,
+      "p95_us": 150.1396,
+      "p99_us": 166.18472999999997,
+      "mean_us": 126.43907399999999,
+      "repeat": 1
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 512,
+      "p50_us": 439.7025,
+      "p95_us": 482.7987,
+      "p99_us": 505.79420999999996,
+      "mean_us": 442.902527,
+      "repeat": 1
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 1,
+      "p50_us": 123.23949999999999,
+      "p95_us": 199.90065,
+      "p99_us": 249.65064999999998,
+      "mean_us": 126.47878299999999,
+      "repeat": 2
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 8,
+      "p50_us": 133.32600000000002,
+      "p95_us": 223.30689999999998,
+      "p99_us": 279.7116,
+      "mean_us": 133.362641,
+      "repeat": 2
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 32,
+      "p50_us": 149.1695,
+      "p95_us": 244.25685000000001,
+      "p99_us": 332.6304899999999,
+      "mean_us": 155.25528350000002,
+      "repeat": 2
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 128,
+      "p50_us": 209.232,
+      "p95_us": 297.21569999999997,
+      "p99_us": 340.64591999999993,
+      "mean_us": 219.17977549999998,
+      "repeat": 2
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 512,
+      "p50_us": 381.07000000000005,
+      "p95_us": 554.5134999999999,
+      "p99_us": 621.47888,
+      "mean_us": 399.54592449999996,
+      "repeat": 2
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 1,
+      "p50_us": 77.619,
+      "p95_us": 131.69855,
+      "p99_us": 189.11382,
+      "mean_us": 89.2638425,
+      "repeat": 1
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 8,
+      "p50_us": 90.052,
+      "p95_us": 157.7407,
+      "p99_us": 222.40867999999995,
+      "mean_us": 105.945206,
+      "repeat": 1
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 32,
+      "p50_us": 127.0715,
+      "p95_us": 194.25654999999998,
+      "p99_us": 242.30687999999998,
+      "mean_us": 144.7794155,
+      "repeat": 1
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 128,
+      "p50_us": 208.378,
+      "p95_us": 318.35704999999996,
+      "p99_us": 380.91107999999997,
+      "mean_us": 215.20791999999997,
+      "repeat": 1
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 512,
+      "p50_us": 415.161,
+      "p95_us": 505.86695000000003,
+      "p99_us": 537.82681,
+      "mean_us": 430.426816,
+      "repeat": 1
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 1,
+      "p50_us": 55.126000000000005,
+      "p95_us": 93.89505,
+      "p99_us": 143.41885,
+      "mean_us": 62.4123715,
+      "repeat": 4
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 8,
+      "p50_us": 70.964,
+      "p95_us": 131.4574,
+      "p99_us": 187.76740999999998,
+      "mean_us": 83.41262900000001,
+      "repeat": 4
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 32,
+      "p50_us": 78.5145,
+      "p95_us": 152.98154999999997,
+      "p99_us": 221.63302999999996,
+      "mean_us": 94.2357605,
+      "repeat": 4
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 128,
+      "p50_us": 115.8615,
+      "p95_us": 240.50865,
+      "p99_us": 336.51248,
+      "mean_us": 140.070759,
+      "repeat": 4
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 512,
+      "p50_us": 322.472,
+      "p95_us": 427.7488,
+      "p99_us": 500.13737,
+      "mean_us": 339.622785,
+      "repeat": 4
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 1,
+      "p50_us": 15.4145,
+      "p95_us": 38.402699999999975,
+      "p99_us": 64.40301,
+      "mean_us": 20.010463499999997,
+      "repeat": 4
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 8,
+      "p50_us": 21.8245,
+      "p95_us": 33.5014,
+      "p99_us": 58.99669999999999,
+      "mean_us": 24.7561075,
+      "repeat": 4
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 32,
+      "p50_us": 44.8245,
+      "p95_us": 67.37875,
+      "p99_us": 77.17174999999999,
+      "mean_us": 46.62979300000001,
+      "repeat": 4
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 128,
+      "p50_us": 100.7935,
+      "p95_us": 131.50955,
+      "p99_us": 149.30641999999997,
+      "mean_us": 105.4996465,
+      "repeat": 4
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 512,
+      "p50_us": 400.38300000000004,
+      "p95_us": 440.65950000000004,
+      "p99_us": 452.69102,
+      "mean_us": 405.247614,
+      "repeat": 4
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 1,
+      "p50_us": 77.2885,
+      "p95_us": 115.4014,
+      "p99_us": 132.14953999999997,
+      "mean_us": 82.57966950000001,
+      "repeat": 3
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 8,
+      "p50_us": 93.5885,
+      "p95_us": 171.83584999999997,
+      "p99_us": 228.51190999999994,
+      "mean_us": 111.61989299999999,
+      "repeat": 3
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 32,
+      "p50_us": 107.9345,
+      "p95_us": 178.679,
+      "p99_us": 228.42119,
+      "mean_us": 122.355337,
+      "repeat": 3
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 128,
+      "p50_us": 204.007,
+      "p95_us": 553.0341,
+      "p99_us": 642.4268199999999,
+      "mean_us": 253.6948015,
+      "repeat": 3
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 512,
+      "p50_us": 515.8965000000001,
+      "p95_us": 663.25015,
+      "p99_us": 891.6669599999999,
+      "mean_us": 513.453774,
+      "repeat": 3
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 1,
+      "p50_us": 54.089,
+      "p95_us": 88.60005,
+      "p99_us": 107.25187,
+      "mean_us": 58.77003049999999,
+      "repeat": 2
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 8,
+      "p50_us": 102.082,
+      "p95_us": 162.23739999999998,
+      "p99_us": 208.56534,
+      "mean_us": 111.8335215,
+      "repeat": 2
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 32,
+      "p50_us": 114.6245,
+      "p95_us": 177.7298,
+      "p99_us": 219.71981,
+      "mean_us": 126.482793,
+      "repeat": 2
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 128,
+      "p50_us": 159.08999999999997,
+      "p95_us": 226.23654999999997,
+      "p99_us": 263.65431,
+      "mean_us": 172.6142465,
+      "repeat": 2
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 512,
+      "p50_us": 331.8805,
+      "p95_us": 420.63505,
+      "p99_us": 436.72064,
+      "mean_us": 346.0994225,
+      "repeat": 2
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 1,
+      "p50_us": 75.208,
+      "p95_us": 118.8928,
+      "p99_us": 158.86258999999995,
+      "mean_us": 83.2168375,
+      "repeat": 4
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 8,
+      "p50_us": 86.8115,
+      "p95_us": 128.7386,
+      "p99_us": 151.65175,
+      "mean_us": 93.09028650000002,
+      "repeat": 4
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 32,
+      "p50_us": 122.807,
+      "p95_us": 173.6597,
+      "p99_us": 200.44219999999999,
+      "mean_us": 131.84051350000001,
+      "repeat": 4
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 128,
+      "p50_us": 176.602,
+      "p95_us": 246.835,
+      "p99_us": 277.60704,
+      "mean_us": 190.0543835,
+      "repeat": 4
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 512,
+      "p50_us": 345.43899999999996,
+      "p95_us": 486.0916999999999,
+      "p99_us": 577.1429,
+      "mean_us": 365.89149349999997,
+      "repeat": 4
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 1,
+      "p50_us": 67.7615,
+      "p95_us": 118.04809999999999,
+      "p99_us": 165.91169,
+      "mean_us": 74.686208,
+      "repeat": 0
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 8,
+      "p50_us": 95.4435,
+      "p95_us": 154.1213,
+      "p99_us": 207.82442999999995,
+      "mean_us": 98.1200465,
+      "repeat": 0
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 32,
+      "p50_us": 83.491,
+      "p95_us": 160.14669999999998,
+      "p99_us": 210.20673,
+      "mean_us": 99.3938455,
+      "repeat": 0
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 128,
+      "p50_us": 117.2015,
+      "p95_us": 199.7396,
+      "p99_us": 256.21448000000004,
+      "mean_us": 134.2601405,
+      "repeat": 0
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 512,
+      "p50_us": 295.285,
+      "p95_us": 474.12514999999996,
+      "p99_us": 544.71074,
+      "mean_us": 319.70564399999995,
+      "repeat": 0
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 1,
+      "p50_us": 72.1305,
+      "p95_us": 111.10549999999999,
+      "p99_us": 141.87608,
+      "mean_us": 71.2530375,
+      "repeat": 2
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 8,
+      "p50_us": 71.1645,
+      "p95_us": 126.97214999999998,
+      "p99_us": 199.58874999999995,
+      "mean_us": 82.4087995,
+      "repeat": 2
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 32,
+      "p50_us": 79.7685,
+      "p95_us": 449.38635,
+      "p99_us": 546.5700899999999,
+      "mean_us": 136.29140049999998,
+      "repeat": 2
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 128,
+      "p50_us": 120.32300000000001,
+      "p95_us": 203.5457,
+      "p99_us": 258.44293,
+      "mean_us": 135.64900549999996,
+      "repeat": 2
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 512,
+      "p50_us": 429.072,
+      "p95_us": 638.3211,
+      "p99_us": 770.8701199999999,
+      "mean_us": 442.0114875,
+      "repeat": 2
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 1,
+      "p50_us": 75.999,
+      "p95_us": 127.45739999999998,
+      "p99_us": 167.88069,
+      "mean_us": 85.31024599999998,
+      "repeat": 3
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 8,
+      "p50_us": 90.289,
+      "p95_us": 181.8686,
+      "p99_us": 254.67204999999996,
+      "mean_us": 110.7056885,
+      "repeat": 3
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 32,
+      "p50_us": 99.745,
+      "p95_us": 174.2061,
+      "p99_us": 246.97335999999999,
+      "mean_us": 114.286587,
+      "repeat": 3
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 128,
+      "p50_us": 220.378,
+      "p95_us": 384.16429999999997,
+      "p99_us": 443.2944,
+      "mean_us": 238.67260750000003,
+      "repeat": 3
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 512,
+      "p50_us": 399.49800000000005,
+      "p95_us": 592.7185999999999,
+      "p99_us": 693.58114,
+      "mean_us": 424.618913,
+      "repeat": 3
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 1,
+      "p50_us": 15.133,
+      "p95_us": 17.3521,
+      "p99_us": 36.350809999999996,
+      "mean_us": 15.826854500000001,
+      "repeat": 0
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 8,
+      "p50_us": 20.916,
+      "p95_us": 33.43145,
+      "p99_us": 47.991679999999995,
+      "mean_us": 22.932681,
+      "repeat": 0
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 32,
+      "p50_us": 28.939,
+      "p95_us": 42.48419999999999,
+      "p99_us": 59.48081,
+      "mean_us": 31.3396755,
+      "repeat": 0
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 128,
+      "p50_us": 69.8135,
+      "p95_us": 101.4905,
+      "p99_us": 113.19074,
+      "mean_us": 74.51241800000001,
+      "repeat": 0
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 512,
+      "p50_us": 405.39549999999997,
+      "p95_us": 530.6097,
+      "p99_us": 571.1622799999999,
+      "mean_us": 400.6897535,
+      "repeat": 0
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 1,
+      "p50_us": 15.5945,
+      "p95_us": 21.055799999999998,
+      "p99_us": 40.359149999999985,
+      "mean_us": 16.761991499999997,
+      "repeat": 2
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 8,
+      "p50_us": 20.78,
+      "p95_us": 32.45055,
+      "p99_us": 46.23088999999999,
+      "mean_us": 22.756149999999998,
+      "repeat": 2
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 32,
+      "p50_us": 39.87,
+      "p95_us": 59.52415,
+      "p99_us": 77.37714999999999,
+      "mean_us": 42.3375295,
+      "repeat": 2
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 128,
+      "p50_us": 98.112,
+      "p95_us": 127.3368,
+      "p99_us": 143.1308,
+      "mean_us": 102.56703049999999,
+      "repeat": 2
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 512,
+      "p50_us": 408.767,
+      "p95_us": 449.34004999999996,
+      "p99_us": 469.06172999999995,
+      "mean_us": 412.2927865,
+      "repeat": 2
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 1,
+      "p50_us": 53.2385,
+      "p95_us": 85.7916,
+      "p99_us": 95.72426,
+      "mean_us": 56.72586,
+      "repeat": 4
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 8,
+      "p50_us": 69.94550000000001,
+      "p95_us": 109.9939,
+      "p99_us": 133.98179000000002,
+      "mean_us": 75.635515,
+      "repeat": 4
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 32,
+      "p50_us": 90.617,
+      "p95_us": 139.93585,
+      "p99_us": 162.47647999999998,
+      "mean_us": 98.64468250000002,
+      "repeat": 4
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 128,
+      "p50_us": 126.7045,
+      "p95_us": 184.6903,
+      "p99_us": 225.25155999999998,
+      "mean_us": 138.84561449999998,
+      "repeat": 4
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 512,
+      "p50_us": 302.092,
+      "p95_us": 410.55854999999997,
+      "p99_us": 460.53929,
+      "mean_us": 310.85428850000005,
+      "repeat": 4
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 1,
+      "p50_us": 56.186499999999995,
+      "p95_us": 89.40395,
+      "p99_us": 110.36361999999998,
+      "mean_us": 60.81183099999999,
+      "repeat": 0
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 8,
+      "p50_us": 68.664,
+      "p95_us": 107.476,
+      "p99_us": 117.61332,
+      "mean_us": 73.2101765,
+      "repeat": 0
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 32,
+      "p50_us": 92.662,
+      "p95_us": 142.87565,
+      "p99_us": 159.36099000000002,
+      "mean_us": 99.897807,
+      "repeat": 0
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 128,
+      "p50_us": 134.34550000000002,
+      "p95_us": 190.3028,
+      "p99_us": 223.27056,
+      "mean_us": 146.34464799999998,
+      "repeat": 0
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 4,
+      "batch": 512,
+      "p50_us": 275.5305,
+      "p95_us": 367.6138,
+      "p99_us": 408.71180999999996,
+      "mean_us": 290.899466,
+      "repeat": 0
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 1,
+      "p50_us": 75.28399999999999,
+      "p95_us": 116.9742,
+      "p99_us": 148.68063,
+      "mean_us": 83.0980625,
+      "repeat": 4
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 8,
+      "p50_us": 88.275,
+      "p95_us": 132.79139999999998,
+      "p99_us": 158.60274,
+      "mean_us": 95.427674,
+      "repeat": 4
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 32,
+      "p50_us": 99.283,
+      "p95_us": 154.19915,
+      "p99_us": 190.97489,
+      "mean_us": 109.04751850000001,
+      "repeat": 4
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 128,
+      "p50_us": 141.0165,
+      "p95_us": 210.22609999999995,
+      "p99_us": 281.88363999999996,
+      "mean_us": 154.782141,
+      "repeat": 4
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 512,
+      "p50_us": 361.25649999999996,
+      "p95_us": 497.16309999999993,
+      "p99_us": 584.34512,
+      "mean_us": 381.03993049999997,
+      "repeat": 4
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 1,
+      "p50_us": 54.6845,
+      "p95_us": 90.64595,
+      "p99_us": 109.71115999999999,
+      "mean_us": 59.917953,
+      "repeat": 1
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 8,
+      "p50_us": 68.663,
+      "p95_us": 107.99204999999999,
+      "p99_us": 116.22809,
+      "mean_us": 73.079194,
+      "repeat": 1
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 32,
+      "p50_us": 76.584,
+      "p95_us": 118.5555,
+      "p99_us": 135.11913,
+      "mean_us": 81.99848200000001,
+      "repeat": 1
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 128,
+      "p50_us": 114.3305,
+      "p95_us": 166.6547,
+      "p99_us": 199.24429,
+      "mean_us": 122.628109,
+      "repeat": 1
+    },
+    {
+      "engine": "torch_compile",
+      "threads": 1,
+      "batch": 512,
+      "p50_us": 256.948,
+      "p95_us": 342.3171,
+      "p99_us": 364.87087,
+      "mean_us": 268.3487615,
+      "repeat": 1
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 1,
+      "p50_us": 15.1425,
+      "p95_us": 19.6535,
+      "p99_us": 36.33586999999999,
+      "mean_us": 16.021473999999998,
+      "repeat": 1
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 8,
+      "p50_us": 20.2715,
+      "p95_us": 25.183299999999996,
+      "p99_us": 43.66798,
+      "mean_us": 21.446857499999997,
+      "repeat": 1
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 32,
+      "p50_us": 28.9765,
+      "p95_us": 43.09274999999999,
+      "p99_us": 61.13381,
+      "mean_us": 31.7337985,
+      "repeat": 1
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 128,
+      "p50_us": 70.78450000000001,
+      "p95_us": 103.8886,
+      "p99_us": 122.73688999999997,
+      "mean_us": 75.8212155,
+      "repeat": 1
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 512,
+      "p50_us": 275.15250000000003,
+      "p95_us": 349.0773,
+      "p99_us": 401.41397,
+      "mean_us": 288.8937355,
+      "repeat": 1
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 1,
+      "p50_us": 15.596,
+      "p95_us": 22.549949999999995,
+      "p99_us": 44.31011,
+      "mean_us": 17.2059155,
+      "repeat": 3
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 8,
+      "p50_us": 21.081,
+      "p95_us": 31.65829999999999,
+      "p99_us": 46.52649999999999,
+      "mean_us": 22.8631265,
+      "repeat": 3
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 32,
+      "p50_us": 44.104,
+      "p95_us": 67.00614999999999,
+      "p99_us": 75.02079,
+      "mean_us": 46.2527795,
+      "repeat": 3
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 128,
+      "p50_us": 108.137,
+      "p95_us": 136.3101,
+      "p99_us": 152.60179,
+      "mean_us": 112.308838,
+      "repeat": 3
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 4,
+      "batch": 512,
+      "p50_us": 394.7975,
+      "p95_us": 434.54564999999997,
+      "p99_us": 449.58508,
+      "mean_us": 397.22348049999994,
+      "repeat": 3
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 1,
+      "p50_us": 74.582,
+      "p95_us": 110.23814999999999,
+      "p99_us": 123.59728999999999,
+      "mean_us": 79.4248915,
+      "repeat": 0
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 8,
+      "p50_us": 88.1885,
+      "p95_us": 130.02815,
+      "p99_us": 154.86097,
+      "mean_us": 94.4458895,
+      "repeat": 0
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 32,
+      "p50_us": 98.6705,
+      "p95_us": 141.1669,
+      "p99_us": 166.10434999999998,
+      "mean_us": 105.378376,
+      "repeat": 0
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 128,
+      "p50_us": 141.6825,
+      "p95_us": 201.78515,
+      "p99_us": 239.98523,
+      "mean_us": 153.668981,
+      "repeat": 0
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 1,
+      "batch": 512,
+      "p50_us": 393.1875,
+      "p95_us": 585.4300999999999,
+      "p99_us": 664.55843,
+      "mean_us": 413.21336600000006,
+      "repeat": 0
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 1,
+      "p50_us": 101.747,
+      "p95_us": 267.8514,
+      "p99_us": 551.0634399999999,
+      "mean_us": 119.761398,
+      "repeat": 0
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 8,
+      "p50_us": 145.906,
+      "p95_us": 564.8478999999999,
+      "p99_us": 645.32538,
+      "mean_us": 261.2493715,
+      "repeat": 0
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 32,
+      "p50_us": 112.16300000000001,
+      "p95_us": 202.30904999999998,
+      "p99_us": 265.84382999999997,
+      "mean_us": 130.82356,
+      "repeat": 0
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 128,
+      "p50_us": 225.902,
+      "p95_us": 403.11019999999985,
+      "p99_us": 518.27044,
+      "mean_us": 252.4706785,
+      "repeat": 0
+    },
+    {
+      "engine": "pytorch_eager",
+      "threads": 4,
+      "batch": 512,
+      "p50_us": 446.97950000000003,
+      "p95_us": 687.7834999999999,
+      "p99_us": 779.73109,
+      "mean_us": 476.88932900000003,
+      "repeat": 0
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 1,
+      "p50_us": 15.366,
+      "p95_us": 19.94755,
+      "p99_us": 38.55844,
+      "mean_us": 16.285631000000002,
+      "repeat": 3
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 8,
+      "p50_us": 20.775,
+      "p95_us": 25.57305,
+      "p99_us": 44.86583,
+      "mean_us": 21.961765,
+      "repeat": 3
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 32,
+      "p50_us": 29.061500000000002,
+      "p95_us": 38.20715,
+      "p99_us": 55.208800000000004,
+      "mean_us": 30.987839,
+      "repeat": 3
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 128,
+      "p50_us": 69.866,
+      "p95_us": 101.7373,
+      "p99_us": 108.94749,
+      "mean_us": 74.5788295,
+      "repeat": 3
+    },
+    {
+      "engine": "onnxruntime",
+      "threads": 1,
+      "batch": 512,
+      "p50_us": 269.52099999999996,
+      "p95_us": 375.24279999999993,
+      "p99_us": 439.95962000000003,
+      "mean_us": 288.8705025,
+      "repeat": 3
+    }
+  ]
+}
