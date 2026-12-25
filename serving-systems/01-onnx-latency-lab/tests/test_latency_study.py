@@ -10,6 +10,7 @@ import torch
 
 from src import synthetic
 from src.latency_study import INPUT_POOL, check_parity, make_inputs, summarize
+from src.overhead_study import build_variant
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -56,3 +57,15 @@ def test_synthetic_export_matches_pytorch(tmp_path, monkeypatch) -> None:
     )
     # Exported with batch size 1, checked at 64 to confirm the batch axis is dynamic.
     assert check_parity(str(checkpoint), str(exported), batch=64)["max_abs_logit_diff"] < 1e-5
+
+
+def test_functional_variant_matches_module(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(synthetic, "CARDINALITIES", {name: 20 for name in synthetic.CARDINALITIES})
+    bundle = synthetic.build_bundle()
+    checkpoint = tmp_path / "model.pt"
+    torch.save(bundle, checkpoint)
+    eager, _ = build_variant("eager", str(checkpoint), "")
+    functional, _ = build_variant("functional", str(checkpoint), "")
+    for batch in (0, 1, 64):
+        pair = make_inputs(bundle["cardinalities"], bundle["dense_dim"], batch, seed=3)[0]
+        assert np.array_equal(eager(*pair), functional(*pair))

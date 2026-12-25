@@ -30,7 +30,9 @@ python src/serve.py --model artifacts/dcnv2.onnx
 
 ## Results
 
-**ONNX Runtime was 5.0x faster than eager PyTorch when scoring one row, and the advantage was mostly gone at 512 rows.** Against `torch.compile`, it went from 3.6x faster to roughly a tie on one thread, and was slower on four.
+**ONNX Runtime was 4-5x faster than eager PyTorch when scoring one row, and the advantage was mostly gone at 512 rows.** Against `torch.compile`, it went from about 3-3.6x faster to roughly a tie on one thread, and was slower on four.
+
+The one-row speedup is a range because it depends on test order. ONNX Runtime took 15 us when one-row batches ran first in the process, as in the tables below, and 18 us when they ran after another batch size, as in the [overhead study](#where-the-time-goes).
 
 Median latency in microseconds. Parentheses show the range of medians across five separate processes.
 
@@ -56,17 +58,38 @@ Four threads:
 
 What this suggests for a small ranking model on CPU:
 
-- **Single-row scoring gains the most.** On one thread, ONNX Runtime saved 61-82 us per call for batches of 1 to 128. A nearly constant saving points to lower per-call overhead more than faster math, though I haven't profiled it.
+- **Single-row scoring gains the most**, because most of eager PyTorch's time there is per-call overhead. See [Where the Time Goes](#where-the-time-goes).
 - **Large candidate batches need their own test.** At 512 rows on four threads, `torch.compile` was the fastest option.
 - **More threads didn't help ONNX Runtime here.** At 128 and 512 rows, its median was higher with four threads than with one. The model has only 13k parameters outside its embedding tables.
 
 The exported model matched PyTorch to within 1e-6 on the logits over 16,384 random rows.
+
+### Where the Time Goes
+
+A zero-row batch runs the whole call path with no rows to compute, so it estimates the fixed cost of each call. Median latency in microseconds on one thread, across five processes:
+
+| Variant | 0 rows | 1 row | 128 rows | 512 rows |
+| --- | --- | --- | --- | --- |
+| PyTorch eager | 57 | 74 | 140 | 332 |
+| Same operations without `nn.Module` | 30 | 44 | 102 | 269 |
+| `torch.compile` | 35 | 53 | 111 | 257 |
+| ONNX Runtime | 12 | 18 | 70 | 256 |
+
+- **About 77% of eager one-row latency was there with zero rows** (57 of 74 us).
+- **Fixed cost explains most of the gap.** ONNX Runtime was 56 us faster at one row and 46 us faster at zero rows.
+- **Calling the same operations without `nn.Module` saved about 27 us per call.** It gave identical outputs, but it is a hand-written copy of the model, so it is a diagnostic and not a recommended way to serve.
+- **The cost per added row was similar.** From 0 to 512 rows, it averaged 0.54 us in eager PyTorch and 0.48 us in ONNX Runtime.
+
+Zero-row calls can skip some work inside each operation, so treat the fixed costs as estimates.
+
+Raw results: [results/overhead_study.json](results/overhead_study.json)
 
 ### Method and Limits
 
 - DCN-V2 from the ranking project's `configs/dcnv2.yaml` (16-dim embeddings, two cross layers, 64/32 deep layers), with assumed vocabularies totaling about 350k IDs.
 - **Weights are untrained and inputs are random.** The run measures latency, not ranking quality.
 - Each process runs one engine, with 200 warmup calls and 2,000 timed calls per batch size. Processes run one at a time in shuffled order.
+- Batch sizes run in a fixed order within each process, which affects ONNX Runtime at small batches.
 - Timing covers NumPy input to NumPy output. Feature lookup, networking, and concurrent requests are excluded.
 - Measured on a shared 4-vCPU Intel Xeon 2.30 GHz cloud VM with PyTorch 2.16.0 and ONNX Runtime 1.32.0. Expect different absolute numbers, and possibly different ratios, on other hardware.
 - Tail latency on a shared VM is noisy. p95 and p99 are in the raw data but aren't used for these conclusions.
@@ -80,9 +103,10 @@ pip install -r requirements.txt
 python src/synthetic.py --output artifacts/synthetic_dcnv2.pt
 python src/export.py --checkpoint artifacts/synthetic_dcnv2.pt --output artifacts/dcnv2.onnx
 python src/latency_study.py
+python src/overhead_study.py
 ```
 
-The full study took about three minutes. `torch.compile` needs a C++ compiler.
+The two studies took about three minutes and 90 seconds. `torch.compile` needs a C++ compiler.
 
 ## Architecture
 
