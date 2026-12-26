@@ -1,5 +1,7 @@
 # ONNX Low-Latency Serving Lab
 
+**Read the note:** [ONNX vs PyTorch Latency](https://dj92.github.io/tech-notes/notes/onnx-vs-pytorch-latency/), [ONNX Java Serving](https://dj92.github.io/tech-notes/notes/onnx-java-serving/)
+
 Production-shaped serving project for exporting ranking models to ONNX, benchmarking CPU inference, and simulating online feature lookup with cache and timeout behavior.
 
 ## What This Shows

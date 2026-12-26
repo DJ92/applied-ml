@@ -1,5 +1,7 @@
 # Two-Tower Candidate Generation
 
+**Read the note:** [Two-Tower Retrieval](https://dj92.github.io/tech-notes/notes/two-tower-retrieval/)
+
 Candidate generation for commerce, with a measured comparison of seven models on real shopping clicks.
 
 ## What This Shows
