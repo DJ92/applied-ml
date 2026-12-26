@@ -15,6 +15,8 @@ Recommendation, ranking, serving, and payment-risk projects, built as connected 
 
 On one CPU thread, ONNX Runtime scored a single row 4-5x faster than eager PyTorch, and 512 rows 1.3-1.4x faster. About 77% of PyTorch's one-row latency was fixed per-call overhead. The model had untrained weights, so this measures latency only. See the [method, limits, and raw data](serving-systems/01-onnx-latency-lab/#results).
 
+**Two-tower retrieval on real shopping clicks.** The best two-tower model reached 83.7% recall@100, against 82.3% for simple item co-occurrence. The choice of loss moved the same network from 14% to 84%. [Method, limits, and raw data](recommendation-systems/01-two-tower-candidate-generation/#results)
+
 The other projects include evaluation scripts, but their results are not published yet.
 
 ## Shared Data Contract

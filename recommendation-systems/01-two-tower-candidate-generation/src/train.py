@@ -75,6 +75,9 @@ def main() -> None:
     )
     optimizer = torch.optim.Adam(model.parameters(), lr=float(config.training["learning_rate"]))
     loss_fn = torch.nn.BCEWithLogitsLoss()
+    # Scores are cosines in [-1, 1]. Without a temperature the loss cannot get close to 0 or 1,
+    # and the model learns very little. See "Results" in the README.
+    temperature = float(config.training.get("temperature", 0.05))
     loader = build_loader(encoded, int(config.training["batch_size"]))
 
     history = []
@@ -84,7 +87,7 @@ def main() -> None:
         for user_cat, user_dense, item_cat, item_dense, labels in loader:
             optimizer.zero_grad()
             logits = model(user_cat, user_dense, item_cat, item_dense)
-            loss = loss_fn(logits, labels)
+            loss = loss_fn(logits / temperature, labels)
             loss.backward()
             optimizer.step()
             running_loss += float(loss.item()) * len(labels)
